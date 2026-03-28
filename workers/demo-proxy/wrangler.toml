@@ -1,0 +1,15 @@
+name = "demo-proxy"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+routes = [
+  { pattern = "api.hsuanbuilds.com/*", zone_name = "hsuanbuilds.com" }
+]
+
+[vars]
+LOCAL_LLM_URL = "http://localhost:11434"  # Will be overridden by Tunnel URL
+LLM_MODEL = "llama3.1"
+
+[[kv_namespaces]]
+binding = "DEMO_SESSIONS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
