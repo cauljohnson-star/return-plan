@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI馬蓋先 — 用 AI 幫台灣中小企業解決真實問題。本地推理、不上雲、資料不外流。">
+<meta name="keywords" content="AI,本地LLM,中小企業,台灣,工廠自動化,AI代理人,hsuanbuilds">
+<meta property="og:title" content="AI馬蓋先 | @hsuanbuilds">
+<meta property="og:description" content="手邊有什麼就造什麼 — Build with what you have">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hsuanbuilds.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@hsuanbuilds">
+<title>AI馬蓋先 | @hsuanbuilds — 手邊有什麼就造什麼</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a;--bg2:#1a1a2e;--accent:#00ff88;--accent2:#00d4ff;
+  --text:#ffffff;--text2:#a0a0a0;--danger:#ff4444;
+  --radius:8px;--radius-lg:16px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;
+  line-height:1.6;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none;transition:opacity .2s}
+a:hover{opacity:.8}
+
+/* === HERO === */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:40px 20px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,255,136,.06) 0%,transparent 60%);pointer-events:none}
+.hero-badge{display:inline-block;padding:6px 16px;border:1px solid rgba(0,255,136,.3);
+  border-radius:20px;font-size:13px;color:var(--accent);margin-bottom:24px;
+  background:rgba(0,255,136,.05);letter-spacing:1px}
+.hero h1{font-size:clamp(36px,8vw,72px);font-weight:900;line-height:1.1;margin-bottom:8px}
+.hero h1 .accent{color:var(--accent)}
+.hero .tagline{font-size:clamp(16px,3vw,24px);color:var(--text2);margin-bottom:8px;font-weight:300}
+.hero .tagline-en{font-size:clamp(14px,2.5vw,18px);color:rgba(255,255,255,.4);
+  font-style:italic;margin-bottom:16px}
+.hero .position{font-size:clamp(14px,2vw,18px);color:var(--text2);max-width:500px;margin:0 auto 40px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:var(--radius);
+  font-size:16px;font-weight:600;cursor:pointer;transition:all .2s;border:none;font-family:inherit}
+.btn-primary{background:var(--accent);color:#0a0a0a}
+.btn-primary:hover{background:#00e07a;opacity:1}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.2)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);opacity:1}
+
+/* === SECTION BASE === */
+section{padding:80px 20px}
+.container{max-width:960px;margin:0 auto}
+.section-title{font-size:clamp(24px,5vw,36px);font-weight:800;margin-bottom:12px}
+.section-sub{color:var(--text2);font-size:16px;margin-bottom:48px;max-width:600px}
+
+/* === WHAT I DO === */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius-lg);padding:32px 24px;transition:all .3s}
+.card:hover{border-color:rgba(0,255,136,.3);transform:translateY(-2px)}
+.card-icon{font-size:32px;margin-bottom:16px;display:block}
+.card h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.card p{color:var(--text2);font-size:14px;line-height:1.7}
+
+/* === ABOUT === */
+.about-grid{display:grid;grid-template-columns:1fr;gap:40px}
+.about-text p{color:var(--text2);font-size:15px;margin-bottom:16px;line-height:1.8}
+.about-text strong{color:var(--text)}
+.diff-box{background:rgba(0,255,136,.04);border:1px solid rgba(0,255,136,.15);
+  border-radius:var(--radius-lg);padding:24px;margin-top:16px}
+.diff-box h4{color:var(--accent);font-size:16px;margin-bottom:8px}
+.diff-box p{color:var(--text2);font-size:14px;margin:0}
+
+/* === CONTACT === */
+.contact-section{background:linear-gradient(180deg,transparent 0%,rgba(26,26,46,.5) 100%)}
+.form-wrapper{max-width:560px;margin:0 auto}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:var(--text)}
+.form-group input,.form-group textarea{width:100%;padding:14px 16px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);color:var(--text);
+  font-size:15px;font-family:inherit;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{min-height:120px;resize:vertical}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.25)}
+.form-note{font-size:12px;color:var(--text2);margin-top:24px;text-align:center}
+.form-status{margin-top:16px;padding:12px;border-radius:var(--radius);font-size:14px;display:none;text-align:center}
+.form-status.success{display:block;background:rgba(0,255,136,.1);color:var(--accent);border:1px solid rgba(0,255,136,.2)}
+.form-status.error{display:block;background:rgba(255,68,68,.1);color:var(--danger);border:1px solid rgba(255,68,68,.2)}
+
+/* === FOOTER === */
+footer{border-top:1px solid rgba(255,255,255,.06);padding:40px 20px;text-align:center}
+.social-links{display:flex;justify-content:center;gap:24px;margin-bottom:16px}
+.social-links a{color:var(--text2);font-size:14px;transition:color .2s}
+.social-links a:hover{color:var(--accent)}
+.copyright{font-size:12px;color:rgba(255,255,255,.3)}
+
+/* === DECORATIVE === */
+.glow-line{height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  margin:0 auto;max-width:200px;opacity:.5}
+
+/* === SCROLL ANIMATIONS === */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* === RESPONSIVE === */
+@media(max-width:640px){
+  section{padding:60px 16px}
+  .hero{padding:32px 16px;min-height:90vh}
+  .btn{padding:12px 24px;font-size:14px}
+  .cards{grid-template-columns:1fr}
+  .card{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <span class="hero-badge">@hsuanbuilds</span>
+  <h1><span class="accent">AI馬蓋先</span></h1>
+  <p class="tagline">手邊有什麼就造什麼</p>
+  <p class="tagline-en">Build with what you have</p>
+  <p class="position">用 AI 幫台灣工廠解決真實問題的人</p>
+  <div class="hero-cta">
+    <a href="https://youtube.com/@hsuanbuilds" target="_blank" rel="noopener" class="btn btn-primary">
+      ▶ YouTube
+    </a>
+    <a href="#contact" class="btn btn-secondary">聯絡我</a>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- WHAT I DO -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title fade-up">我做什麼</h2>
+    <p class="section-sub fade-up">不賣軟體、不推雲端訂閱 — 幫你在自己的設備上跑 AI</p>
+    <div class="cards">
+      <div class="card fade-up">
+        <span class="card-icon">🤖</span>
+        <h3>AI 代理人部署</h3>
+        <p>本地推理、不上雲、資料不外流。在你自己的電腦上跑大型語言模型，完全掌控你的數據。</p>
+      </div>
+      <div class="card fade-up">
+        <span class="card-icon">🏭</span>
+        <h3>工廠流程自動化</h3>
+        <p>ERP 影子系統、混亂數據結構化。不需要換掉現有系統，用 AI 在旁邊幫你處理那些 Excel 地獄。</p>
+      </div>
+      <div class="card fade-up">
+        <span class="card-icon">🔧</span>
+        <h3>硬體 × 軟體整合</h3>
+        <p>FPGA 音訊前端、邊緣 AI 裝置。當你的問題不只是軟體能解決的，我把硬體也一起搞定。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title fade-up">關於我</h2>
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <p>跨國製造業 <strong>10+ 年</strong>經驗，從越南鞋廠到台灣工廠，看過各種「系統跑不動但人不能停」的現場。</p>
+        <p>現在回台灣，用 AI 幫中小企業升級。不是那種要你花幾百萬導入的顧問，是真的捲起袖子幫你在現有設備上把東西跑起來的人。</p>
+        <div class="diff-box">
+          <h4>我和別人不一樣的地方</h4>
+          <p>不賣軟體、不推雲端訂閱、不收月費。幫你在自己的電腦上跑 AI — 資料留在你手上，能力長在你公司裡。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <h2 class="section-title fade-up">聯絡我</h2>
+    <p class="section-sub fade-up">有想法？有問題？直接說 — 不用客氣。</p>
+    <div class="form-wrapper fade-up">
+      <form id="contactForm" onsubmit="return handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">姓名</label>
+          <input type="text" id="name" name="name" placeholder="你的名字" required>
+        </div>
+        <div class="form-group">
+          <label for="company">公司名稱</label>
+          <input type="text" id="company" name="company" placeholder="公司或組織名稱（選填）">
+        </div>
+        <div class="form-group">
+          <label for="message">需求描述</label>
+          <textarea id="message" name="message" placeholder="簡單描述你的需求或想聊的事情" required></textarea>
+        </div>
+        <!-- Cloudflare Turnstile placeholder -->
+        <div id="turnstile-widget"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px">
+          送出訊息
+        </button>
+        <div id="formStatus" class="form-status"></div>
+      </form>
+      <p class="form-note">你的資料只會用於回覆你的訊息，不會分享給第三方。<br>本站使用 Cloudflare Web Analytics，不追蹤個人資訊。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="social-links">
+    <a href="https://youtube.com/@hsuanbuilds" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://x.com/hsuanbuilds" target="_blank" rel="noopener">X (Twitter)</a>
+    <a href="https://threads.net/@hsuanbuilds" target="_blank" rel="noopener">Threads</a>
+  </div>
+  <p class="copyright">&copy; 2026 hsuanbuilds.com</p>
+</footer>
+
+<script>
+// Scroll animation observer
+(function(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+})();
+
+// Contact form handler
+function handleSubmit(e){
+  e.preventDefault();
+  const form=e.target;
+  const status=document.getElementById('formStatus');
+  const data={
+    name:form.name.value,
+    company:form.company.value,
+    message:form.message.value
+  };
+
+  // In production, POST to Workers endpoint
+  // For now, show a placeholder response
+  const endpoint='/api/contact';
+
+  status.className='form-status';
+  status.style.display='none';
+
+  fetch(endpoint,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(data)
+  }).then(r=>{
+    if(r.ok){
+      status.textContent='訊息已送出！我會儘快回覆你。';
+      status.className='form-status success';
+      form.reset();
+    }else{throw new Error()}
+  }).catch(()=>{
+    status.textContent='送出失敗 — 請直接寄信到 contact@hsuanbuilds.com';
+    status.className='form-status error';
+  });
+  return false;
+}
+</script>
+
+<!-- Cloudflare Web Analytics (placeholder - replace with actual token) -->
+<!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_TOKEN"}'></script> -->
+
+</body>
+</html>
